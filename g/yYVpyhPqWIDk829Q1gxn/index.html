@@ -32,6 +32,15 @@ ol{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
 .help a{color:var(--teal);font-weight:700}
 @media (max-width:520px){.btn{width:100%}.body{padding:22px}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1174158672001931');
+fbq('track','PageView');
+// Stripe sends buyers here after paying. Count the sale once per browser. Update the value if the guide price changes.
+try{if(!localStorage.getItem('osceGuidePurchase')){fbq('track','Purchase',{value:50,currency:'AUD',content_ids:['OSCE_GUIDE'],content_name:'OSCE_GUIDE',content_type:'product'});localStorage.setItem('osceGuidePurchase','1')}}catch(e){}
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="bar"><a class="brand" href="https://www.nextgennursestraining.com/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#062A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2-5h8"/></svg></span>NextGen Nurses</a></header>

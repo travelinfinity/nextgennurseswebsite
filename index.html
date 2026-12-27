@@ -71,6 +71,13 @@
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1174158672001931');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -1237,6 +1244,17 @@ document.querySelectorAll("[data-pay]").forEach(a=>{const v=SITE[a.dataset.pay];
 document.querySelectorAll("[data-cfg-host]").forEach(el=>{const v=SITE[el.dataset.cfgHost];if(v){try{el.textContent=new URL(v).host}catch(e){}}});
 document.getElementById("yr").textContent=new Date().getFullYear();
 
+/* ---------- Meta Pixel events ---------- */
+function fbTrack(ev,key){   // key = SITE setting prefix, e.g. "OSCE_GUIDE"
+  try{
+    const value=parseFloat(String(SITE[key+"_PRICE"]||"").replace(/[^0-9.]/g,""));
+    const d={content_ids:[key],content_name:key,content_type:"product"};
+    if(value){d.value=value;d.currency="AUD"}
+    window.fbq&&window.fbq("track",ev,d);
+  }catch(e){}
+}
+let guideViewed=false;
+
 /* ---------- tabs ---------- */
 const TABS=["home","osce","f2f","guide","nclex","english","quiz","pricing","faq"];
 const tabEls=[...document.querySelectorAll(".tab")], ind=document.getElementById("tabInd"), tabsBox=document.getElementById("tabs");
@@ -1259,6 +1277,7 @@ function show(name,fromNav){
   const TT={home:"",osce:"AHPRA RN OSCE Online Module",f2f:"AHPRA RN OSCE Face-to-Face Intensive",guide:"AHPRA RN OSCE Script Guide",nclex:"NCLEX NOTC",english:"English Prep Exam",quiz:"Free NCLEX practice quiz",pricing:"Pricing",faq:"FAQ & support"};
   document.title=TT[name]?TT[name]+" · NextGen Nurses":"NextGen Nurses: AHPRA OSCE, NCLEX, OET and PTE prep";
   if(name==="home")countUp();
+  if(name==="guide"&&!guideViewed){guideViewed=true;fbTrack("ViewContent","OSCE_GUIDE")}
 }
 function route(fromNav){
   const h=(location.hash||"").slice(1);
@@ -1279,7 +1298,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>moveInd(ta
 function track(name,data){try{window.va&&window.va("event",{name:name,data:data||{}})}catch(e){}}
 document.addEventListener("click",e=>{
   const a=e.target.closest("a");if(!a)return;
-  if(a.dataset.pay)track("Checkout click",{product:a.dataset.pay});
+  if(a.dataset.pay){track("Checkout click",{product:a.dataset.pay});fbTrack("InitiateCheckout",a.dataset.pay.replace(/_PAY_URL$/,""))}
   else if(a.dataset.href&&/_URL$/.test(a.dataset.href))track("Outbound click",{target:a.dataset.href});
 });
 
