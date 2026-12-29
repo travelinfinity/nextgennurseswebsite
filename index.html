@@ -250,6 +250,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .blob.b{width:340px;height:340px;right:-100px;bottom:-160px;background:var(--pc2,var(--ink-2));animation-delay:-6s}
 @keyframes drift{to{transform:translate(60px,40px) scale(1.1)}}
 .tag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--pc,var(--mint)) 22%,transparent);color:var(--pc,var(--mint));width:max-content;max-width:100%}
+.offer15{flex-basis:100%;max-width:max-content;padding:10px 16px;border-radius:12px;border:1.5px dashed var(--mint);font-size:16px;line-height:1.45}
+.price-row .offer15{color:#EAF4F4}
+.offer15 b{font-weight:800}
+.offer15 small{display:block;font-size:13px;opacity:.8}
 .price-row{display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap;margin-top:26px}
 .price b{font:800 42px/1 var(--f-display)}
 .price span{display:block;font-size:13px;color:var(--on-ink-dim);margin-top:5px}
@@ -671,6 +675,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <p class="lede">Rehearse every station the way it runs on the day: read the candidate instructions, perform against the clock, reveal the examiner cue, then mark yourself against a rubric with critical safety items.</p>
         <div class="price-row">
           <div class="price"><b data-cfg="OSCE_PRICE">A$181.50</b><span>one-time · lifetime access</span></div>
+          <div class="offer15" data-promo>Use code <b data-cfg="OSCE_PROMO_CODE">OSCE15</b> for 15% off: pay <b data-cfg="OSCE_PROMO_PRICE">A$154.27</b><small>Added for you when you tap Buy</small></div>
           <div class="ctas"><a class="btn btn-mint" data-pay="OSCE_PAY_URL" href="#" target="_blank" rel="noopener">Buy now</a><a class="btn btn-ghost-ink" data-href="OSCE_URL" href="#" target="_blank" rel="noopener">Sign in</a></div>
         </div>
       </div>
@@ -1098,7 +1103,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="pc osce rise" style="--i:0">
         <span class="where">Australia · Ahpra RN OSCE</span>
         <h3>AHPRA RN OSCE Online Module</h3>
-        <div><div class="big" data-cfg="OSCE_PRICE">A$181.50</div><div class="per">one-time payment · lifetime access, including resits</div></div>
+        <div><div class="big" data-cfg="OSCE_PRICE">A$181.50</div><div class="per">one-time payment · lifetime access, including resits</div><div class="offer15" data-promo style="margin-top:12px">Use code <b data-cfg="OSCE_PROMO_CODE">OSCE15</b> for 15% off: pay <b data-cfg="OSCE_PROMO_PRICE">A$154.27</b><small>Added for you when you tap Buy</small></div></div>
         <ul><li>14 practice stations with examiner cues</li><li>Rubrics with critical safety items</li><li>5 full mock circuits: 50 detailed patient case studies</li><li>Narrated skill demonstrations</li><li>Record and play back your scripts</li><li>Updates included</li></ul>
         <a class="btn btn-mint" data-pay="OSCE_PAY_URL" href="#" target="_blank" rel="noopener">Buy the Online Module</a>
       </div>
@@ -1213,6 +1218,8 @@ const SITE={
   NCLEX_INTENSIVE_PAY_URL:"https://buy.stripe.com/9B69AMg4G6hx7OR5o00000p",   // Stripe payment link: NCLEX Review Intensive (standard Stripe, not Managed Payments)
   NCLEX_SELF_PAY_URL:"https://buy.stripe.com/aFacMY4lY49p3yB17K0000q",        // Stripe payment link: NCLEX Self-Paced
   OSCE_PRICE:"A$181.50",
+  OSCE_PROMO_CODE:"OSCE15",      // promo shown beside the OSCE Online Module price and pre-filled at checkout; set to "" to end the offer
+  OSCE_PROMO_PRICE:"A$154.27",
   OSCE_PAY_URL:"https://buy.stripe.com/dRmfZa7ya35l3yBg2E0000s",
   OSCE_GUIDE_PRICE:"A$50.00",
   OSCE_GUIDE_PAY_URL:"https://buy.stripe.com/bJe5kwcSucFVb134jW0000o",   // Stripe payment link for the 10-Station Master Guide (PDF)
@@ -1238,6 +1245,8 @@ const SITE={
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // apply settings
+if(SITE.OSCE_PROMO_CODE)SITE.OSCE_PAY_URL+="?prefilled_promo_code="+encodeURIComponent(SITE.OSCE_PROMO_CODE);
+else document.querySelectorAll("[data-promo]").forEach(e=>e.remove());
 document.querySelectorAll("[data-cfg]").forEach(el=>{const v=SITE[el.dataset.cfg];if(v)el.textContent=v});
 document.querySelectorAll("[data-href]").forEach(a=>{const v=SITE[a.dataset.href];if(v)a.href=v;else if(a.getAttribute("href")==="#"){a.addEventListener("click",e=>{e.preventDefault();a.textContent="Link coming soon"})}});
 document.querySelectorAll("[data-pay]").forEach(a=>{const v=SITE[a.dataset.pay];if(v){a.href=v}else{a.addEventListener("click",e=>{e.preventDefault();a.textContent="Checkout opening soon"})}});
